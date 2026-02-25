@@ -100,7 +100,7 @@ public class MainActivity extends AppCompatActivity implements AddCityFragment.O
             editButton.setEnabled(true);
 
             // Highlighting once again (Fittay mu)
-            view.setBackgroundColor(getResources().getColor(android.R.color.holo_blue_light, getTheme()));
+            view.setBackgroundColor(getResources().getColor(android.R.color.holo_red_light, getTheme()));
             for (int i = 0; i < parent.getChildCount(); i++) {
                 if (i != position) {
                     parent.getChildAt(i).setBackgroundColor(getResources().getColor(android.R.color.transparent, getTheme()));
@@ -137,16 +137,7 @@ public class MainActivity extends AppCompatActivity implements AddCityFragment.O
         citiesRef.document(city.getCityName()).set(data).addOnSuccessListener(aVoid -> { Log.d("Firestore", "Data added successfully"); }).addOnFailureListener(e -> { Log.d("Firestore", "Data could not be added!" + e.toString()); });
         selectedCityText.setText("Selected: " + city.getCityName());
 
-//        if (isEditing) {
-//
-//            dataList.set(selectedPosition, city);
-//            selectedCityText.setText("Selected: " + city.getCityName());
-//
-//        } else {
-//
-//            dataList.add(city);
-//        }
-//        cityAdapter.notifyDataSetChanged();
+
     }
 
     private void deleteSelectedCity() {
